@@ -18,6 +18,14 @@ public class Player {
     @OneToMany(mappedBy = "player")
     private Set<Game> games = new HashSet<>();
 
+    @ManyToMany
+    @JoinTable(
+            name = "player_console",
+            joinColumns = @JoinColumn(name = "player_id"),
+            inverseJoinColumns = @JoinColumn(name = "console_id")
+    )
+    private Set<Console> ownedConsoles = new HashSet<>();
+
     public Player(){}
     public Player(String nickname) {
         this.username = nickname;

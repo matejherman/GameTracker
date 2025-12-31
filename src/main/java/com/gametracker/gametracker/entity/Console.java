@@ -19,6 +19,9 @@ public class Console {
     @OneToMany(mappedBy = "console")
     private Set<Game> games = new HashSet<>();
 
+    @ManyToMany(mappedBy = "ownedConsoles")
+    private Set<Player> owners = new HashSet<>();
+
     public Console(){}
 
     public Console(String title, String manufacturer) {
