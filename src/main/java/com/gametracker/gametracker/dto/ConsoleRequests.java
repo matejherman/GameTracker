@@ -1,5 +1,6 @@
 package com.gametracker.gametracker.dto;
 
+import com.gametracker.gametracker.entity.Console;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
@@ -27,6 +28,13 @@ public class ConsoleRequests {
     @AllArgsConstructor
     public static class GetConsoleDto {
         private String consoleManufacturer;
+        private String consoleTitle;
         private Long consoleId;
+
+        public GetConsoleDto(Console saved) {
+            this.consoleManufacturer = saved.getManufacturer();
+            this.consoleTitle = saved.getTitle();
+            this.consoleId = saved.getId();
+        }
     }
 }
