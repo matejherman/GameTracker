@@ -1,0 +1,48 @@
+package com.gametracker.gametracker.service;
+
+import com.gametracker.gametracker.dto.GameRequests;
+import com.gametracker.gametracker.entity.Console;
+import com.gametracker.gametracker.entity.Game;
+import com.gametracker.gametracker.entity.Player;
+import com.gametracker.gametracker.repositories.ConsoleRepository;
+import com.gametracker.gametracker.repositories.GameRepository;
+import com.gametracker.gametracker.repositories.PlayerRepository;
+import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class GameService {
+
+    private final GameRepository gameRepository;
+    private final PlayerRepository playerRepository;
+    private final ConsoleRepository consoleRepository;
+
+    @Transactional
+    public GameRequests.GetGameDto addGame(GameRequests.GetGameDto dto) {
+
+        Player player = playerRepository.findById(dto.getPlayerId()).get();
+        Console console = consoleRepository.findById(dto.getConsoleId()).get();
+        Game game = new Game(dto.getTitle(), dto.getReleaseYear(), dto.getGameStatus(), console, player);
+        Game saved = gameRepository.save(game);
+
+        return new GameRequests.GetGameDto(saved);
+    }
+
+    public List<GameRequests.GetGameDto> getAllGames() {
+        List<Game> games = gameRepository.findAll();
+        List<GameRequests.GetGameDto> dtoGames = new ArrayList<>();
+        for (Game game : games) {
+            dtoGames.add(new GameRequests.GetGameDto(game));
+        }
+        return dtoGames;
+    }
+
+
+
+
+}

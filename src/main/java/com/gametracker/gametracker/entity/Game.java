@@ -54,4 +54,7 @@ public class Game {
     public Player getPlayer() {return player;}
     public void setPlayer(Player player) {this.player = player;}
 
+    public GameStatus getGameStatus() {return gameStatus;}
+    public void setGameStatus(GameStatus gameStatus) {this.gameStatus = gameStatus;}
+
 }

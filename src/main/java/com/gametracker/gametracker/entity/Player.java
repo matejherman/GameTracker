@@ -42,6 +42,9 @@ public class Player {
     public Set<Game> getGames() {return games;}
     public void setGames(Set<Game> games) {this.games = games;}
 
+    public Set<Console> getOwnedConsoles() {return ownedConsoles;}
+    public void setOwnedConsoles(Set<Console> consoles) {this.ownedConsoles = consoles;}
+
     public void addGame(Game game) {this.games.add(game);}
 
 }
