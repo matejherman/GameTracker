@@ -23,7 +23,7 @@ public class GameService {
     private final ConsoleRepository consoleRepository;
 
     @Transactional
-    public GameRequests.GetGameDto addGame(GameRequests.GetGameDto dto) {
+    public GameRequests.GetGameDto addGame(GameRequests.CreateGameDto dto) {
 
         Player player = playerRepository.findById(dto.getPlayerId()).get();
         Console console = consoleRepository.findById(dto.getConsoleId()).get();
@@ -33,6 +33,7 @@ public class GameService {
         return new GameRequests.GetGameDto(saved);
     }
 
+    @Transactional
     public List<GameRequests.GetGameDto> getAllGames() {
         List<Game> games = gameRepository.findAll();
         List<GameRequests.GetGameDto> dtoGames = new ArrayList<>();
