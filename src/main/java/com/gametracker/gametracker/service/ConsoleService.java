@@ -21,7 +21,7 @@ public class ConsoleService {
         return new ConsoleRequests.GetConsoleDto(saved);
     }
 
-    public List<ConsoleRequests.GetConsoleDto> findAllConsole() {
+    public List<ConsoleRequests.GetConsoleDto> getAllConsoles() {
         return consoleRepository.findAll()
                 .stream()
                 .map(ConsoleRequests.GetConsoleDto::new)

@@ -47,6 +47,7 @@ public class GameRequests {
         private String consoleManufacturer;
 
        public GetGameDto(Game game){
+           this.gameId = game.getId();
            this.playerId = game.getPlayer().getId();
            this.title = game.getTitle();
            this.releaseYear = game.getReleaseYear();
