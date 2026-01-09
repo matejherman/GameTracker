@@ -15,9 +15,9 @@ public class PlayerService {
 
     private final PlayerRepository playerRepository;
 
-    public PlayerRequests.GetPlayerDto newPlayer(PlayerRequests.GetPlayerDto dto) {
+    public PlayerRequests.GetPlayerDto newPlayer(PlayerRequests.CreatePlayerDto dto) {
         Player player = new Player();
-        player.setUsername(dto.getPlayerUsername());
+        player.setUsername(dto.getUsername());
         Player saved =  playerRepository.save(player);
 
         return new PlayerRequests.GetPlayerDto(saved);
