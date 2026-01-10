@@ -16,7 +16,7 @@ import com.gametracker.gametracker.dto.ConsoleRequests;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/consoles/")
+@RequestMapping("/api/consoles")
 @RequiredArgsConstructor
 public class ConsoleController {
 
