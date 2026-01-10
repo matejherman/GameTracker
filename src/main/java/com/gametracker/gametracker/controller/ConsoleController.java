@@ -1,6 +1,8 @@
 package com.gametracker.gametracker.controller;
 
 
+import com.gametracker.gametracker.dto.PlayerRequests;
+import com.gametracker.gametracker.entity.Console;
 import com.gametracker.gametracker.service.ConsoleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -31,6 +33,19 @@ public class ConsoleController {
         ConsoleRequests.GetConsoleDto createdConsole = consoleService.createConsole(consoleDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdConsole);
     }
+
+    @PutMapping("/{id}")
+    ResponseEntity<ConsoleRequests.GetConsoleDto> updateConsole(@PathVariable Long id, @RequestBody ConsoleRequests.CreateConsoleDto request){
+        ConsoleRequests.GetConsoleDto updatedConsole = consoleService.updateConsole(id, request);
+        return ResponseEntity.ok(updatedConsole);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteConsole(@PathVariable Long id){
+        consoleService.deleteConsole(id);
+        return ResponseEntity.noContent().build();
+    }
+
 
 
 }

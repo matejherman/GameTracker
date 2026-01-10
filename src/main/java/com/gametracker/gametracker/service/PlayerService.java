@@ -34,4 +34,23 @@ public class PlayerService {
         }
         return dtos;
     }
+
+    public PlayerRequests.GetPlayerDto updatePlayer(Long id, PlayerRequests.CreatePlayerDto request) {
+        if(!playerRepository.existsById(id)){
+            throw new RuntimeException("Player with id: " + id + "does not exist");
+        }
+
+        Player playerToUpdate = playerRepository.findById(id).orElseThrow(() -> new RuntimeException("Player with id: " + id + " does not exist"));
+
+        playerToUpdate.setUsername(request.getUsername());
+        Player saved = playerRepository.save(playerToUpdate);
+        return new PlayerRequests.GetPlayerDto(saved);
+    }
+
+    public void deletePlayer(Long id){
+        if(!playerRepository.existsById(id)){
+            throw new RuntimeException("Player with id: " + id + "does not exist");
+        }
+        playerRepository.deleteById(id);
+    }
 }

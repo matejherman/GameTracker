@@ -43,6 +43,39 @@ public class GameService {
         return dtoGames;
     }
 
+    @Transactional
+    public GameRequests.GetGameDto updateGame(Long id, GameRequests.CreateGameDto request) {
+
+        Game gameToUpdate = gameRepository.findById(id).orElseThrow(() -> new RuntimeException( "Hra s id: " + id + "neexistuje"));
+
+        gameToUpdate.setTitle(request.getTitle());
+        gameToUpdate.setReleaseYear(request.getReleaseYear());
+        gameToUpdate.setGameStatus(request.getGameStatus());
+
+        if(!gameToUpdate.getConsole().getId().equals(request.getConsoleId())) {
+            Console newConsole = consoleRepository.findById(request.getConsoleId()).orElseThrow(
+                    () -> new RuntimeException( "Console with id: " + request.getConsoleId() + "not found"));
+            gameToUpdate.setConsole(newConsole);
+        }
+
+        if(!gameToUpdate.getPlayer().getId().equals(request.getPlayerId())) {
+            Player newPlayer = playerRepository.findById(request.getPlayerId()).orElseThrow(
+                    () -> new RuntimeException( "Player with id: " + request.getConsoleId() + "not found"));
+            gameToUpdate.setPlayer(newPlayer);
+        }
+
+        Game saved = gameRepository.save(gameToUpdate);
+        return new GameRequests.GetGameDto(saved);
+    }
+
+    @Transactional
+    public void deleteGame(Long id) {
+        if(!gameRepository.existsById(id)) {
+            throw new RuntimeException("Game with id: " + id + "does not exist");
+        }
+        gameRepository.deleteById(id);
+    }
+
 
 
 
