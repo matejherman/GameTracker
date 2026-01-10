@@ -3,6 +3,8 @@ package com.gametracker.gametracker.service;
 import com.gametracker.gametracker.dto.PlayerRequests;
 import com.gametracker.gametracker.entity.Player;
 import com.gametracker.gametracker.repositories.PlayerRepository;
+import jakarta.persistence.TableGenerator;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,7 @@ public class PlayerService {
 
     private final PlayerRepository playerRepository;
 
+    @Transactional
     public PlayerRequests.GetPlayerDto newPlayer(PlayerRequests.CreatePlayerDto dto) {
         Player player = new Player();
         player.setUsername(dto.getUsername());
@@ -23,6 +26,7 @@ public class PlayerService {
         return new PlayerRequests.GetPlayerDto(saved);
     }
 
+    @Transactional
     public List<PlayerRequests.GetPlayerDto> getPlayers() {
 
         List<Player> players = playerRepository.findAll();
@@ -35,6 +39,7 @@ public class PlayerService {
         return dtos;
     }
 
+    @Transactional
     public PlayerRequests.GetPlayerDto updatePlayer(Long id, PlayerRequests.CreatePlayerDto request) {
         if(!playerRepository.existsById(id)){
             throw new RuntimeException("Player with id: " + id + "does not exist");
@@ -47,6 +52,7 @@ public class PlayerService {
         return new PlayerRequests.GetPlayerDto(saved);
     }
 
+    @Transactional
     public void deletePlayer(Long id){
         if(!playerRepository.existsById(id)){
             throw new RuntimeException("Player with id: " + id + "does not exist");

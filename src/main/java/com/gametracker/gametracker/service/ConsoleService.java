@@ -15,6 +15,7 @@ public class ConsoleService {
 
     private final ConsoleRepository consoleRepository;
 
+    @Transactional
     public ConsoleRequests.GetConsoleDto createConsole(ConsoleRequests.CreateConsoleDto createConsoleDto) {
         Console console = new Console(createConsoleDto.getConsoleTitle(), createConsoleDto.getConsoleManufacturer());
         Console saved = consoleRepository.save(console);
@@ -22,6 +23,7 @@ public class ConsoleService {
         return new ConsoleRequests.GetConsoleDto(saved);
     }
 
+    @Transactional
     public List<ConsoleRequests.GetConsoleDto> getAllConsoles() {
         return consoleRepository.findAll()
                 .stream()
@@ -33,7 +35,7 @@ public class ConsoleService {
     public ConsoleRequests.GetConsoleDto updateConsole(Long id, ConsoleRequests.CreateConsoleDto request) {
 
         Console consoleToUpdate = consoleRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Hra s ID " + id + " neexistuje"));
+                .orElseThrow(() -> new RuntimeException("Game with DI " + id + " does not exist"));
 
         consoleToUpdate.setTitle(request.getConsoleTitle());
         consoleToUpdate.setManufacturer(request.getConsoleManufacturer());
