@@ -23,8 +23,7 @@ public class PlayerRequests {
     @NoArgsConstructor
     public static class CreatePlayerDto {
         private String username;
-
-
+        private List<Long> ownedConsoleIds;
     }
 
     @Data
@@ -33,13 +32,17 @@ public class PlayerRequests {
     public static class GetPlayerDto {
         private Long playerId;
         private String playerUsername;
-
-        Set<Console> consoles;
+        private int gamesCount;
+        List<String> ownedConsoles;
 
         public GetPlayerDto(Player player) {
             this.playerId = player.getId();
             this.playerUsername = player.getUsername();
-            this.consoles = player.getOwnedConsoles();
+            this.gamesCount = player.getGames() != null ? player.getGames().size() : 0;
+
+            this.ownedConsoles = player.getOwnedConsoles().stream()
+                    .map(Console::getTitle)
+                    .toList();
         }
     }
 }
