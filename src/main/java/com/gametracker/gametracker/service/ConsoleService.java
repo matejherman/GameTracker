@@ -3,6 +3,7 @@ package com.gametracker.gametracker.service;
 import com.gametracker.gametracker.dto.ConsoleRequests;
 import com.gametracker.gametracker.entity.Console;
 import com.gametracker.gametracker.repositories.ConsoleRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -26,5 +27,26 @@ public class ConsoleService {
                 .stream()
                 .map(ConsoleRequests.GetConsoleDto::new)
                 .toList();
+    }
+
+    @Transactional
+    public ConsoleRequests.GetConsoleDto updateConsole(Long id, ConsoleRequests.CreateConsoleDto request) {
+
+        Console consoleToUpdate = consoleRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Hra s ID " + id + " neexistuje"));
+
+        consoleToUpdate.setTitle(request.getConsoleTitle());
+        consoleToUpdate.setManufacturer(request.getConsoleManufacturer());
+        Console saved = consoleRepository.save(consoleToUpdate);
+
+        return new ConsoleRequests.GetConsoleDto(saved);
+    }
+
+    @Transactional
+    public void deleteConsole(Long id) {
+        if(!consoleRepository.existsById(id)) {
+            throw new RuntimeException("Console with id: " + id + " does not exist");
+        }
+        consoleRepository.deleteById(id);
     }
 }
