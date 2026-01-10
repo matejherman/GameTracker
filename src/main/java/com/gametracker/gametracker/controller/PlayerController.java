@@ -2,6 +2,7 @@ package com.gametracker.gametracker.controller;
 
 
 import com.gametracker.gametracker.dto.GameRequests;
+import com.gametracker.gametracker.repositories.PlayerRepository;
 import com.gametracker.gametracker.service.PlayerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,18 +22,28 @@ import java.util.List;
 public class PlayerController {
 
     private final PlayerService playerService;
+    private final PlayerRepository playerRepository;
 
     @GetMapping
     public ResponseEntity<List<PlayerRequests.GetPlayerDto>> allPlayers(){
-
         List<PlayerRequests.GetPlayerDto> playerDtos = playerService.getPlayers();
         return ResponseEntity.ok(playerDtos);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PlayerRequests.GetPlayerDto> getPlayerById(@PathVariable Long id){
+        return ResponseEntity.ok(playerService.getPlayerByID(id));
     }
 
     @PostMapping
     public ResponseEntity<PlayerRequests.GetPlayerDto> createPlayer(@RequestBody PlayerRequests.CreatePlayerDto playerDto){
         PlayerRequests.GetPlayerDto createdPlayer = playerService.newPlayer(playerDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdPlayer);
+    }
+
+    @PostMapping("/{playerID}/consoles/{consoleID}")
+    public ResponseEntity<PlayerRequests.GetPlayerDto> addConsoleToPlayer(@PathVariable Long playerID, @PathVariable Long consoleID){
+        return ResponseEntity.ok(playerService.addConsoleToPlayer(playerID, consoleID));
     }
 
     @PutMapping("/{id}")
