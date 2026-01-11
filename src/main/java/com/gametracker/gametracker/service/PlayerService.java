@@ -3,6 +3,7 @@ package com.gametracker.gametracker.service;
 import com.gametracker.gametracker.dto.PlayerRequests;
 import com.gametracker.gametracker.entity.Console;
 import com.gametracker.gametracker.entity.Player;
+import com.gametracker.gametracker.exception.NotFoundException;
 import com.gametracker.gametracker.repositories.ConsoleRepository;
 import com.gametracker.gametracker.repositories.PlayerRepository;
 import jakarta.transaction.Transactional;
@@ -43,14 +44,14 @@ public class PlayerService {
 
     @Transactional
     public PlayerRequests.GetPlayerDto getPlayerByID(Long id){
-        Player player = playerRepository.findById(id).orElseThrow(()->new RuntimeException("Player with id: " +  id + " not found!"));
+        Player player = playerRepository.findById(id).orElseThrow(()->new NotFoundException("Player", id));
         return new PlayerRequests.GetPlayerDto(player);
     }
 
     @Transactional
     public PlayerRequests.GetPlayerDto addConsoleToPlayer(Long playerID, Long consoleID) {
-        Player player = playerRepository.findById(playerID).orElseThrow(()->new RuntimeException("Player with id:" + playerID + "not found!"));
-        Console console = consoleRepository.findById(consoleID).orElseThrow(()->new RuntimeException("Console with id:" + consoleID + "not found!"));
+        Player player = playerRepository.findById(playerID).orElseThrow(()->new NotFoundException("Player", playerID));
+        Console console = consoleRepository.findById(consoleID).orElseThrow(()->new NotFoundException("Console", consoleID));
 
         player.getOwnedConsoles().add(console);
         Player updatedPlayer = playerRepository.save(player);
@@ -60,10 +61,10 @@ public class PlayerService {
     @Transactional
     public PlayerRequests.GetPlayerDto updatePlayer(Long id, PlayerRequests.CreatePlayerDto request) {
         if(!playerRepository.existsById(id)){
-            throw new RuntimeException("Player with id: " + id + "does not exist");
+            throw new NotFoundException("Player", id);
         }
 
-        Player playerToUpdate = playerRepository.findById(id).orElseThrow(() -> new RuntimeException("Player with id: " + id + " does not exist"));
+        Player playerToUpdate = playerRepository.findById(id).orElseThrow(() -> new NotFoundException("Player", id));
 
         playerToUpdate.setUsername(request.getUsername());
         Player saved = playerRepository.save(playerToUpdate);
@@ -73,7 +74,7 @@ public class PlayerService {
     @Transactional
     public void deletePlayer(Long id){
         if(!playerRepository.existsById(id)){
-            throw new RuntimeException("Player with id: " + id + "does not exist");
+            throw new NotFoundException("Player", id);
         }
         playerRepository.deleteById(id);
     }

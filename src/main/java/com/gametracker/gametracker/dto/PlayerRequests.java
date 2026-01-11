@@ -2,6 +2,8 @@ package com.gametracker.gametracker.dto;
 
 import com.gametracker.gametracker.entity.Console;
 import com.gametracker.gametracker.entity.Player;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
@@ -22,7 +24,11 @@ public class PlayerRequests {
     @AllArgsConstructor
     @NoArgsConstructor
     public static class CreatePlayerDto {
+
+        @NotBlank(message = "Username required")
+        @Size(min = 3, max = 50, message = "Username must be 3 from 50 characters long")
         private String username;
+
         private List<Long> ownedConsoleIds;
     }
 

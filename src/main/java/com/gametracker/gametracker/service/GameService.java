@@ -4,6 +4,7 @@ import com.gametracker.gametracker.dto.GameRequests;
 import com.gametracker.gametracker.entity.Console;
 import com.gametracker.gametracker.entity.Game;
 import com.gametracker.gametracker.entity.Player;
+import com.gametracker.gametracker.exception.NotFoundException;
 import com.gametracker.gametracker.repositories.ConsoleRepository;
 import com.gametracker.gametracker.repositories.GameRepository;
 import com.gametracker.gametracker.repositories.PlayerRepository;
@@ -25,11 +26,13 @@ public class GameService {
     @Transactional
     public GameRequests.GetGameDto addGame(GameRequests.CreateGameDto dto) {
 
-        Player player = playerRepository.findById(dto.getPlayerId()).get();
-        Console console = consoleRepository.findById(dto.getConsoleId()).get();
-        Game game = new Game(dto.getTitle(), dto.getReleaseYear(), dto.getGameStatus(), console, player);
-        Game saved = gameRepository.save(game);
+        Player player = playerRepository.findById(dto.getPlayerId()).orElseThrow(() -> new NotFoundException("Player", dto.getPlayerId()));
 
+        Console console = consoleRepository.findById(dto.getConsoleId()).orElseThrow(() -> new NotFoundException("Console", dto.getConsoleId()));
+
+        Game game = new Game(dto.getTitle(), dto.getReleaseYear(), dto.getGameStatus(), console, player);
+
+        Game saved = gameRepository.save(game);
         return new GameRequests.GetGameDto(saved);
     }
 
@@ -46,7 +49,7 @@ public class GameService {
     @Transactional
     public GameRequests.GetGameDto updateGame(Long id, GameRequests.CreateGameDto request) {
 
-        Game gameToUpdate = gameRepository.findById(id).orElseThrow(() -> new RuntimeException( "Hra s id: " + id + "neexistuje"));
+        Game gameToUpdate = gameRepository.findById(id).orElseThrow(() -> new NotFoundException("Game", id));
 
         gameToUpdate.setTitle(request.getTitle());
         gameToUpdate.setReleaseYear(request.getReleaseYear());
@@ -54,13 +57,13 @@ public class GameService {
 
         if(!gameToUpdate.getConsole().getId().equals(request.getConsoleId())) {
             Console newConsole = consoleRepository.findById(request.getConsoleId()).orElseThrow(
-                    () -> new RuntimeException( "Console with id: " + request.getConsoleId() + "not found"));
+                    () -> new NotFoundException( "Console", request.getConsoleId()));
             gameToUpdate.setConsole(newConsole);
         }
 
         if(!gameToUpdate.getPlayer().getId().equals(request.getPlayerId())) {
             Player newPlayer = playerRepository.findById(request.getPlayerId()).orElseThrow(
-                    () -> new RuntimeException( "Player with id: " + request.getConsoleId() + "not found"));
+                    () -> new NotFoundException( "Console", request.getConsoleId()));
             gameToUpdate.setPlayer(newPlayer);
         }
 
@@ -71,7 +74,7 @@ public class GameService {
     @Transactional
     public void deleteGame(Long id) {
         if(!gameRepository.existsById(id)) {
-            throw new RuntimeException("Game with id: " + id + "does not exist");
+            throw new NotFoundException("Game", id);
         }
         gameRepository.deleteById(id);
     }
