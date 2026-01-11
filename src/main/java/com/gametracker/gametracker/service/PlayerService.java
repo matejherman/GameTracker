@@ -78,4 +78,19 @@ public class PlayerService {
         }
         playerRepository.deleteById(id);
     }
+
+    @Transactional
+    public List<PlayerRequests.GetPlayerDto> getPlayersByConsoleManufacturer(String consoleManufacturer) {
+
+        if (consoleManufacturer == null || consoleManufacturer.trim().isEmpty()) {
+            return List.of();
+        }
+
+        List<Player> players = playerRepository.findPlayersByManufacturer(consoleManufacturer);
+        List<PlayerRequests.GetPlayerDto> dtos = new ArrayList<>();
+        for(Player player : players){
+            PlayerRequests.GetPlayerDto dto = new PlayerRequests.GetPlayerDto(player);
+        }
+        return dtos;
+    }
 }

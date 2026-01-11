@@ -5,6 +5,7 @@ import com.gametracker.gametracker.dto.GameRequests;
 import com.gametracker.gametracker.repositories.PlayerRepository;
 import com.gametracker.gametracker.service.PlayerService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -59,6 +60,9 @@ public class PlayerController {
         return ResponseEntity.noContent().build();
     }
 
-
+    @GetMapping("/search")
+    ResponseEntity<List<PlayerRequests.GetPlayerDto>> getPlayersByManufacturer(@RequestParam String consoleManufacturer){
+        return ResponseEntity.ok(playerService.getPlayersByConsoleManufacturer(consoleManufacturer));
+    }
 
 }
