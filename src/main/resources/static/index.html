@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameTracker</title>
+</head>
+<body>
+
+<h1>GameTracker Dashboard</h1>
+
+<div class="dashboard">
+    <div class="card list-box">
+        <h3>Players</h3>
+        <ul id="list-players" class="data-list">...</ul>
+    </div>
+    <div class="card list-box">
+        <h3>Consoles</h3>
+        <ul id="list-consoles" class="data-list">...</ul>
+    </div>
+    <div class="card list-box">
+        <h3>Games</h3>
+        <ul id="list-games" class="data-list">...</ul>
+    </div>
+</div>
+
+<button class="refresh-btn" onclick="loadAllData()">Update lists from DB</button>
+
+<hr style="margin: 40px 0; border: 0; border-top: 1px solid #ddd;">
+
+<div class="grid-container">
+    <form class="card" onsubmit="addGame()">
+        <h2>Add player, game, console, manufacturer</h2>
+        <p>Adds/checks player, adds/checks console and adds game to player</p>
+        <input type="text" id="in_username" placeholder="Username" required>
+        <input type="text" id="in_game" placeholder="Game name" required>
+        <input type="text" id="in_year" placeholder="Release year" required>
+        <input type="text" id="in_console" placeholder="Console" required>
+        <input type="text" id="in_manufacturer" placeholder="Manufacturer" required>
+        <button type=submit>Add</button>
+    </form>
+
+    <div class="card">
+        <h2>Search (JPQL)</h2>
+        <p>Finds players playing on console from certain manufacturer</p>
+        <input type="text" id="search_manufacturer" placeholder="Manufacturer (e.g. Sony)">
+        <button onclick="runSearch()">Search</button>
+        <ul id="search-results" class="data-list" style="margin-top: 10px;"></ul>
+    </div>
+</div>
+
+<div id="log">Log připraven...</div>
+
+
+</body>
+</html>
