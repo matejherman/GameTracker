@@ -1,6 +1,7 @@
 package com.gametracker.gametracker.dto;
 
 import com.gametracker.gametracker.entity.Console;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
@@ -19,7 +20,11 @@ public class ConsoleRequests {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class CreateConsoleDto {
+
+        @NotBlank(message = "Console manufacturer required")
         private String consoleManufacturer;
+
+        @NotBlank(message = "Console title required")
         private String consoleTitle;
     }
 

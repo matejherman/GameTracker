@@ -2,6 +2,8 @@ package com.gametracker.gametracker.dto;
 
 import com.gametracker.gametracker.entity.GameStatus;
 import com.gametracker.gametracker.entity.Game;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,10 +21,19 @@ public class GameRequests {
     @AllArgsConstructor
     @NoArgsConstructor
     public static class CreateGameDto {
+
+        @NotNull(message = "Player ID required")
         private Long playerId;
+
+        @NotBlank
         private String title;
+
         private int releaseYear;
+
+        @NotNull(message = "Game status required")
         private GameStatus gameStatus;
+
+        @NotNull(message = "Console ID required")
         private Long consoleId;
 
         public CreateGameDto(Game game){

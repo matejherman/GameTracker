@@ -2,6 +2,7 @@ package com.gametracker.gametracker.service;
 
 import com.gametracker.gametracker.dto.ConsoleRequests;
 import com.gametracker.gametracker.entity.Console;
+import com.gametracker.gametracker.exception.NotFoundException;
 import com.gametracker.gametracker.repositories.ConsoleRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
@@ -35,7 +36,7 @@ public class ConsoleService {
     public ConsoleRequests.GetConsoleDto updateConsole(Long id, ConsoleRequests.CreateConsoleDto request) {
 
         Console consoleToUpdate = consoleRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Game with DI " + id + " does not exist"));
+                .orElseThrow(() -> new NotFoundException("Console", id));
 
         consoleToUpdate.setTitle(request.getConsoleTitle());
         consoleToUpdate.setManufacturer(request.getConsoleManufacturer());
@@ -47,7 +48,7 @@ public class ConsoleService {
     @Transactional
     public void deleteConsole(Long id) {
         if(!consoleRepository.existsById(id)) {
-            throw new RuntimeException("Console with id: " + id + " does not exist");
+            throw new NotFoundException("Console", id);
         }
         consoleRepository.deleteById(id);
     }

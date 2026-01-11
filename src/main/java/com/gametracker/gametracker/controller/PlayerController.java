@@ -4,6 +4,7 @@ package com.gametracker.gametracker.controller;
 import com.gametracker.gametracker.dto.GameRequests;
 import com.gametracker.gametracker.repositories.PlayerRepository;
 import com.gametracker.gametracker.service.PlayerService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,7 +37,7 @@ public class PlayerController {
     }
 
     @PostMapping
-    public ResponseEntity<PlayerRequests.GetPlayerDto> createPlayer(@RequestBody PlayerRequests.CreatePlayerDto playerDto){
+    public ResponseEntity<PlayerRequests.GetPlayerDto> createPlayer(@Valid @RequestBody PlayerRequests.CreatePlayerDto playerDto){
         PlayerRequests.GetPlayerDto createdPlayer = playerService.newPlayer(playerDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdPlayer);
     }
@@ -47,7 +48,7 @@ public class PlayerController {
     }
 
     @PutMapping("/{id}")
-    ResponseEntity<PlayerRequests.GetPlayerDto> updatePlayer(@PathVariable Long id, @RequestBody PlayerRequests.CreatePlayerDto request){
+    ResponseEntity<PlayerRequests.GetPlayerDto> updatePlayer(@PathVariable Long id, @Valid @RequestBody PlayerRequests.CreatePlayerDto request){
         PlayerRequests.GetPlayerDto updatedPlayer = playerService.updatePlayer(id, request);
         return ResponseEntity.ok(updatedPlayer);
     }
