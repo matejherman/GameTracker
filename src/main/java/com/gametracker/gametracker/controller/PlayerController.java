@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/player")
+@RequestMapping("api/players")
 @RequiredArgsConstructor
 public class PlayerController {
 
