@@ -1,16 +1,15 @@
 const API_URL = "http://localhost:8080/api";
 
 async function loadAllData() {
-    console.log("Načítám data...");
     try {
         const players = await getData("/players");
-        renderList('list-players', players, p => `<b>${p.playerUsername}</b> (Her: ${p.gamesCount})`, 'player');
+        renderList('list-players', players, p => `<b>${p.playerUsername}</b> (Total games: ${p.gamesCount})`, 'player');
 
         const consoles = await getData('/consoles');
         renderList('list-consoles', consoles, c => `<b>${c.consoleTitle}</b> (${c.consoleManufacturer})`, 'console');
 
         const games = await getData('/games');
-        renderList('list-games', games, g => `${g.title} <small>[${g.releaseYear}]</small>`, 'game');
+        renderList('list-games', games, g => `<b>${g.title}</b>> <small>[${g.releaseYear}]</small>`, 'game');
 
     } catch (e) {
         handleError(e);
@@ -41,11 +40,11 @@ async function addGame(event) {
 
     const username = document.getElementById("in_username").value;
     const game = document.getElementById("in_game").value;
-    const year = document.getElementById("in_year").value;
+    const year = 2025;
     const consoleVal = document.getElementById("in_console").value;
     const manufacturer = document.getElementById("in_manufacturer").value;
 
-    if(!username || !game || !consoleVal || !manufacturer || !year) return alert("Fill all required fields!");
+    if(!username || !game || !consoleVal || !manufacturer ) return alert("Fill all required fields!");
 
     try {
 
@@ -83,7 +82,6 @@ async function addGame(event) {
         await loadAllData();
         document.getElementById("in_username").value = "";
         document.getElementById("in_game").value = "";
-        document.getElementById("in_year").value = "";
         document.getElementById("in_console").value = "";
         document.getElementById("in_manufacturer").value = "";
 
@@ -97,9 +95,7 @@ async function runSearch() {
     try {
         const res = await getData(`/players/search?manufacturer=${man}`);
 
-        console.log("Výsledky hledání:", res);
-
-        renderList('search-results', res, p => `Found: ${p.playerUsername}`, 'player');
+        renderList('search-results', res, p => `<b>${p.playerUsername}</b>`, 'player');
     } catch (e) { handleError(e); }
 }
 
