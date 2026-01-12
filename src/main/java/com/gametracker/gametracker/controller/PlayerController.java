@@ -61,7 +61,7 @@ public class PlayerController {
     }
 
     @GetMapping("/search")
-    ResponseEntity<List<PlayerRequests.GetPlayerDto>> getPlayersByManufacturer(@RequestParam String consoleManufacturer){
+    ResponseEntity<List<PlayerRequests.GetPlayerDto>> getPlayersByManufacturer(@RequestParam("manufacturer") String consoleManufacturer){
         return ResponseEntity.ok(playerService.getPlayersByConsoleManufacturer(consoleManufacturer));
     }
 
