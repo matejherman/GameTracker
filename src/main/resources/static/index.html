@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
     <title>GameTracker</title>
 </head>
 <body>
 
-<h1>GameTracker Dashboard</h1>
+<h1>GameTracker</h1>
 
 <div class="dashboard">
     <div class="card list-box">
@@ -29,7 +30,7 @@
 <hr style="margin: 40px 0; border: 0; border-top: 1px solid #ddd;">
 
 <div class="grid-container">
-    <form class="card" onsubmit="addGame()">
+    <form class="card" onsubmit="addGame(event)">
         <h2>Add player, game, console, manufacturer</h2>
         <p>Adds/checks player, adds/checks console and adds game to player</p>
         <input type="text" id="in_username" placeholder="Username" required>
@@ -51,6 +52,7 @@
 
 <div id="log">Log připraven...</div>
 
+<script src="/js/app.js"></script>
 
 </body>
 </html>

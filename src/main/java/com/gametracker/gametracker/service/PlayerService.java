@@ -85,11 +85,11 @@ public class PlayerService {
         if (consoleManufacturer == null || consoleManufacturer.trim().isEmpty()) {
             return List.of();
         }
-
         List<Player> players = playerRepository.findPlayersByManufacturer(consoleManufacturer);
         List<PlayerRequests.GetPlayerDto> dtos = new ArrayList<>();
         for(Player player : players){
             PlayerRequests.GetPlayerDto dto = new PlayerRequests.GetPlayerDto(player);
+            dtos.add(dto);
         }
         return dtos;
     }
