@@ -65,4 +65,9 @@ public class PlayerController {
         return ResponseEntity.ok(playerService.getPlayersByConsoleManufacturer(consoleManufacturer));
     }
 
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<String> handleRuntimeException(RuntimeException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+
 }
