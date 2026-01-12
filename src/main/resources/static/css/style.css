@@ -1,19 +1,15 @@
-/* --- ZÁKLADNÍ NASTAVENÍ A PROMĚNNÉ --- */
 :root {
-    /* Hlavní barvy aplikace */
-    --primary: #007bff;      /* Modrá (Hráči, Tlačítka) */
-    --success: #28a745;      /* Zelená (Hry) */
-    --warning: #fd7e14;      /* Oranžová (Konzole) */
-    --purple: #6f42c1;       /* Fialová (Search) */
-    --dark: #343a40;         /* Tmavá (Text) */
+    --primary: #007bff;
+    --success: #28a745;
+    --warning: #fd7e14;
+    --purple: #6f42c1;
+    --dark: #343a40;
 
-    /* Pozadí */
-    --bg-body: #000000;      /* Světle šedá pro pozadí stránky */
-    --bg-card: #ffffff;      /* Bílá pro karty */
+    --bg-body: #000000;
+    --bg-card: #ffffff;
 
-    /* Ostatní */
-    --radius: 8px;           /* Zaoblení rohů */
-    --shadow: 0 4px 6px rgba(0,0,0,0.07); /* Jemný stín */
+    --radius: 8px;
+    --shadow: 0 4px 6px rgba(0,0,0,0.07);
 }
 
 body {
