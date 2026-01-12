@@ -51,12 +51,6 @@ async function addGame(event) {
 
         const allPlayers = await getData("/players");
 
-        // --- DEBUGGING: TOTO TI UKÁŽE PRAVDU V KONZOLI (F12) ---
-        if (allPlayers.length > 0) {
-            console.log("První hráč z DB vypadá takto:", allPlayers[0]);
-            // Podívej se do konzole, jestli se to jmenuje 'username' nebo 'playerUsername'
-        }
-
         let player = allPlayers.find(p => p.playerUsername.toLowerCase() === username.toLowerCase());
 
         if(!player){
