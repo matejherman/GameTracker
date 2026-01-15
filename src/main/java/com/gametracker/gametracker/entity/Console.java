@@ -2,6 +2,8 @@ package com.gametracker.gametracker.entity;
 
 import java.util.Set;
 import java.util.HashSet;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -21,11 +23,18 @@ public class Console {
 
     private String manufacturer;
 
-    @OneToMany(mappedBy = "console")
+    @OneToMany(mappedBy = "console", cascade = CascadeType.REMOVE)
     private Set<Game> games = new HashSet<>();
 
     @ManyToMany(mappedBy = "ownedConsoles")
     private Set<Player> owners = new HashSet<>();
+
+    @PreRemove
+    private void removePlayerAssociations() {
+        for (Player player : this.owners) {
+            player.getOwnedConsoles().remove(this);
+        }
+    }
 
     public Console(String title, String manufacturer) {
         this.title = title;

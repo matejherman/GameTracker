@@ -10,7 +10,7 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import java.util.Optional;
 
 @DataJpaTest
-public class PlayerRepositoryTest {
+public class PlayerRepositoryTest { // Integration test - Data
     @Autowired
     private PlayerRepository playerRepository;
 
