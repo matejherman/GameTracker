@@ -1,5 +1,6 @@
 package com.gametracker.gametracker.controller;
 
+import com.gametracker.gametracker.exception.NotFoundException;
 import com.gametracker.gametracker.service.PlayerService;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -35,7 +36,7 @@ public class PlayerControllerTest { // API test
     @Test
     public void shouldReturnNotFoundForInvalidId() throws Exception {
         Mockito.when(playerService.getPlayerByID(999L))
-                .thenThrow(new RuntimeException("Player not found"));
+                .thenThrow(new NotFoundException("Player not found", 999L));
 
         mockMvc.perform(get("/api/players/999"))
                 .andExpect(status().isNotFound());
