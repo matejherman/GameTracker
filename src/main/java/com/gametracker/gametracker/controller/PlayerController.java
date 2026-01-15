@@ -24,7 +24,6 @@ import java.util.List;
 public class PlayerController {
 
     private final PlayerService playerService;
-    private final PlayerRepository playerRepository;
 
     @GetMapping
     public ResponseEntity<List<PlayerRequests.GetPlayerDto>> allPlayers(){
