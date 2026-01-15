@@ -16,7 +16,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-public class PlayerControllerTest {
+public class PlayerControllerTest { // API test
 
     @Autowired
     private MockMvc mockMvc;

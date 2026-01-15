@@ -9,7 +9,7 @@ async function loadAllData() {
         renderList('list-consoles', consoles, c => `<b>${c.consoleTitle}</b> (${c.consoleManufacturer})`, 'console');
 
         const games = await getData('/games');
-        renderList('list-games', games, g => `<b>${g.title}</b>> <small>[${g.releaseYear}]</small>`, 'game');
+        renderList('list-games', games, g => `<b>${g.title}</b> <small>[${g.releaseYear}]</small>`, 'game');
 
     } catch (e) {
         handleError(e);

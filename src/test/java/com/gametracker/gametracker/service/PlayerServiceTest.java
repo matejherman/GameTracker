@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
-public class PlayerServiceTest {
+public class PlayerServiceTest { //Unit testy
 
     @Mock
     private PlayerRepository playerRepository;
