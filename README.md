@@ -23,24 +23,20 @@ To run this project locally, follow these steps:
    ```bash
    git clone https://github.com/matejherman/GameTracker.git
    cd your-repo-name
-   
-```
-```
+   ```
 2. **Start the database:**
    Make sure you have Docker installed and running. Then, start the PostgreSQL container:
 
-```bash
+   ```bash
    docker-compose up -d
-   
-```
+   ```
 
 3. **Build and run the application:**
    Use the Gradle wrapper to build and start the Spring Boot server:
    ```bash
    ./gradlew bootRun
-   
-```
-```
+   ```
+
 4. **Access the application:**
    Open your web browser and go to `http://localhost:8080`.
 
