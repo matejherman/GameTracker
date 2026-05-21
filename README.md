@@ -25,10 +25,11 @@ To run this project locally, follow these steps:
    cd your-repo-name
    
 ```
-
+```
 2. **Start the database:**
    Make sure you have Docker installed and running. Then, start the PostgreSQL container:
-   ```bash
+
+```bash
    docker-compose up -d
    
 ```
@@ -39,7 +40,7 @@ To run this project locally, follow these steps:
    ./gradlew bootRun
    
 ```
-
+```
 4. **Access the application:**
    Open your web browser and go to `http://localhost:8080`.
 
